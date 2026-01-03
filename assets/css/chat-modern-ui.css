@@ -1,0 +1,1203 @@
+/**
+ * DeepSeek Chat Widget - Clean & Modern UI
+ * Standardized, Accessible, and User-Friendly Design
+ *
+ * @package DeepSeek_Chat
+ * @version 6.0.0
+ * @path assets/css/chat-modern-ui.css
+ */
+
+/* ============================================
+    CSS Variables & Design System
+    ============================================ */
+:root {
+    /* Colors */
+    --ds-primary: #2563eb;
+    --ds-primary-hover: #1d4ed8;
+    --ds-secondary: #64748b;
+    --ds-success: #10b981;
+    --ds-danger: #ef4444;
+    --ds-warning: #f59e0b;
+
+    /* Backgrounds */
+    --ds-bg-white: #ffffff;
+    --ds-bg-light: #f8fafc;
+    --ds-bg-gray: #f1f5f9;
+
+    /* Text */
+    --ds-text-primary: #0f172a;
+    --ds-text-secondary: #475569;
+    --ds-text-muted: #64748b;
+
+    /* Borders */
+    --ds-border: #e2e8f0;
+    --ds-border-light: #f1f5f9;
+
+    /* Shadows */
+    --ds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --ds-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --ds-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --ds-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+
+    /* Spacing */
+    --ds-space-xs: 4px;
+    --ds-space-sm: 8px;
+    --ds-space-md: 16px;
+    --ds-space-lg: 20px;
+    --ds-space-xl: 24px;
+
+    /* Border Radius */
+    --ds-radius-sm: 6px;
+    --ds-radius-md: 8px;
+    --ds-radius-lg: 12px;
+    --ds-radius-xl: 16px;
+    --ds-radius-full: 50%;
+
+    /* Typography */
+    --ds-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    --ds-font-size-xs: 12px;
+    --ds-font-size-sm: 14px;
+    --ds-font-size-base: 16px;
+    --ds-font-size-lg: 18px;
+
+    /* Transitions */
+    --ds-transition: 200ms ease;
+    --ds-transition-fast: 150ms ease;
+    --ds-transition-slow: 300ms ease;
+
+    /* Z-index */
+    --ds-z-dropdown: 1000;
+    --ds-z-sticky: 1020;
+    --ds-z-fixed: 1030;
+    --ds-z-modal-backdrop: 1040;
+    --ds-z-modal: 1050;
+    --ds-z-popover: 1060;
+    --ds-z-tooltip: 1070;
+}
+
+/* ============================================
+    Base Styles & Reset
+    ============================================ */
+#ds-chat-container {
+    font-family: var(--ds-font-family);
+    direction: rtl;
+    text-align: right;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#ds-chat-container *,
+#ds-chat-container *::before,
+#ds-chat-container *::after {
+    box-sizing: border-box;
+}
+
+/* Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ============================================
+    Chat Bubble
+    ============================================ */
+.ds-chat-bubble {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    background: var(--ds-primary);
+    border: none;
+    border-radius: var(--ds-radius-full);
+    cursor: pointer;
+    box-shadow: var(--ds-shadow-lg);
+    z-index: var(--ds-z-fixed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--ds-transition);
+    outline: none;
+    color: white;
+}
+
+.ds-chat-bubble:hover {
+    transform: scale(1.05);
+    box-shadow: var(--ds-shadow-xl);
+}
+
+.ds-chat-bubble:active {
+    transform: scale(0.95);
+}
+
+.ds-chat-bubble:focus {
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+}
+
+.ds-bubble-icon {
+    width: 24px;
+    height: 24px;
+    transition: var(--ds-transition);
+}
+
+.ds-chat-bubble:hover .ds-bubble-icon {
+    transform: scale(1.1);
+}
+
+/* ============================================
+    Chat Widget
+    ============================================ */
+.ds-chat-widget {
+    position: fixed;
+    bottom: 88px;
+    right: 20px;
+    width: 380px;
+    height: 600px;
+    max-height: calc(100vh - 120px);
+    background: var(--ds-bg-white);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-xl);
+    box-shadow: var(--ds-shadow-xl);
+    display: flex;
+    flex-direction: column;
+    z-index: var(--ds-z-modal);
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+    transition: var(--ds-transition-slow);
+}
+
+.ds-chat-widget:not([hidden]) {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* ============================================
+    Chat Header
+    ============================================ */
+.ds-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ds-space-lg);
+    background: var(--ds-primary);
+    color: white;
+    border-radius: var(--ds-radius-xl) var(--ds-radius-xl) 0 0;
+}
+
+.ds-header-profile {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-md);
+}
+
+.ds-avatar {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--ds-radius-full);
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.ds-status-indicator {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--ds-success);
+    border: 2px solid white;
+    border-radius: var(--ds-radius-full);
+}
+
+.ds-header-info h2 {
+    margin: 0;
+    font-size: var(--ds-font-size-base);
+    font-weight: 600;
+}
+
+.ds-header-info p {
+    margin: 4px 0 0 0;
+    font-size: var(--ds-font-size-sm);
+    opacity: 0.9;
+}
+
+.ds-close-button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: var(--ds-space-xs);
+    border-radius: var(--ds-radius-md);
+    transition: var(--ds-transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ds-close-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================
+    Chat Body
+    ============================================ */
+.ds-chat-body {
+    flex: 1;
+    padding: var(--ds-space-lg);
+    background: var(--ds-bg-light);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-lg);
+}
+
+.ds-chat-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ds-chat-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ds-chat-body::-webkit-scrollbar-thumb {
+    background: var(--ds-border);
+    border-radius: 3px;
+}
+
+.ds-chat-body::-webkit-scrollbar-thumb:hover {
+    background: var(--ds-secondary);
+}
+
+/* ============================================
+    Messages
+    ============================================ */
+.ds-message {
+    display: flex;
+    margin-bottom: var(--ds-space-sm);
+}
+
+.ds-message-assistant {
+    justify-content: flex-end;
+}
+
+.ds-message-user {
+    justify-content: flex-start;
+}
+
+.ds-message-content {
+    max-width: 75%;
+    padding: var(--ds-space-md);
+    border-radius: var(--ds-radius-lg);
+    font-size: var(--ds-font-size-sm);
+    line-height: 1.4;
+    position: relative;
+}
+
+.ds-message-assistant .ds-message-content {
+    background: var(--ds-primary);
+    color: white;
+    border-radius: var(--ds-radius-lg) var(--ds-radius-sm) var(--ds-radius-lg) var(--ds-radius-lg);
+}
+
+.ds-message-user .ds-message-content {
+    background: var(--ds-bg-white);
+    color: var(--ds-text-primary);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-sm) var(--ds-radius-lg) var(--ds-radius-lg) var(--ds-radius-lg);
+}
+
+.ds-message-time {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: var(--ds-space-xs);
+    display: block;
+}
+
+/* ============================================
+    Suggestions
+    ============================================ */
+.ds-suggestions {
+    padding: var(--ds-space-md) 0;
+}
+
+.ds-suggestions-title {
+    font-size: var(--ds-font-size-sm);
+    color: var(--ds-text-secondary);
+    margin: 0 0 var(--ds-space-sm) 0;
+}
+
+.ds-suggestions-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-sm);
+    align-items: flex-end;
+}
+
+.ds-suggestion-chip {
+    background: var(--ds-bg-white);
+    border: 2px solid var(--ds-primary);
+    color: var(--ds-primary);
+    border-radius: 24px;
+    padding: var(--ds-space-sm) var(--ds-space-lg);
+    font-size: var(--ds-font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--ds-transition);
+    white-space: nowrap;
+}
+
+.ds-suggestion-chip:hover {
+    background: var(--ds-primary);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* ============================================
+    Chat Footer
+    ============================================ */
+.ds-chat-footer {
+    padding: var(--ds-space-lg);
+    background: var(--ds-bg-white);
+    border-top: 1px solid var(--ds-border);
+}
+
+.ds-message-form {
+    display: flex;
+    gap: var(--ds-space-md);
+}
+
+.ds-input-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-sm);
+    background: var(--ds-bg-gray);
+    border: 2px solid transparent;
+    border-radius: 24px;
+    padding: var(--ds-space-xs) var(--ds-space-sm);
+    transition: var(--ds-transition);
+}
+
+.ds-input-container:focus-within {
+    background: var(--ds-bg-white);
+    border-color: var(--ds-primary);
+}
+
+.ds-message-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: var(--ds-font-size-sm);
+    color: var(--ds-text-primary);
+    font-family: inherit;
+    min-height: 20px;
+}
+
+.ds-message-input::placeholder {
+    color: var(--ds-text-muted);
+}
+
+.ds-send-button {
+    width: 36px;
+    height: 36px;
+    background: var(--ds-primary);
+    border: none;
+    border-radius: var(--ds-radius-full);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--ds-transition);
+    flex-shrink: 0;
+}
+
+.ds-send-button:hover:not(:disabled) {
+    background: var(--ds-primary-hover);
+    transform: scale(1.05);
+}
+
+.ds-send-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ============================================
+    Modal
+    ============================================ */
+.ds-modal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ds-z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--ds-space-lg);
+}
+
+.ds-modal:not([hidden]) .ds-modal-backdrop {
+    opacity: 1;
+}
+
+.ds-modal:not([hidden]) .ds-modal-content {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.ds-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: var(--ds-transition);
+}
+
+.ds-modal-content {
+    position: relative;
+    background: var(--ds-bg-white);
+    border-radius: var(--ds-radius-xl);
+    box-shadow: var(--ds-shadow-xl);
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+    transition: var(--ds-transition-slow);
+}
+
+.ds-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ds-space-lg);
+    border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-modal-header h2 {
+    margin: 0;
+    font-size: var(--ds-font-size-lg);
+    font-weight: 600;
+    color: var(--ds-text-primary);
+}
+
+.ds-modal-close {
+    background: none;
+    border: none;
+    color: var(--ds-text-secondary);
+    cursor: pointer;
+    padding: var(--ds-space-xs);
+    border-radius: var(--ds-radius-md);
+    transition: var(--ds-transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ds-modal-close:hover {
+    background: var(--ds-bg-gray);
+    color: var(--ds-text-primary);
+}
+
+.ds-modal-body {
+    padding: var(--ds-space-xl);
+}
+
+/* ============================================
+    Lead Form
+    ============================================ */
+.ds-lead-intro {
+    text-align: center;
+    margin-bottom: var(--ds-space-xl);
+}
+
+.ds-lead-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--ds-bg-gray);
+    border-radius: var(--ds-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--ds-space-lg) auto;
+    color: var(--ds-primary);
+}
+
+.ds-lead-intro p {
+    margin: 0;
+    font-size: var(--ds-font-size-base);
+    color: var(--ds-text-secondary);
+    line-height: 1.5;
+}
+
+.ds-lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-lg);
+}
+
+.ds-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-sm);
+}
+
+.ds-form-field label {
+    font-size: var(--ds-font-size-sm);
+    font-weight: 500;
+    color: var(--ds-text-primary);
+}
+
+.ds-form-field .required {
+    color: var(--ds-danger);
+}
+
+.ds-form-field .optional {
+    color: var(--ds-text-muted);
+    font-weight: 400;
+}
+
+.ds-form-field input,
+.ds-form-field textarea {
+    padding: var(--ds-space-md);
+    border: 2px solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
+    font-size: var(--ds-font-size-base);
+    font-family: inherit;
+    color: var(--ds-text-primary);
+    background: var(--ds-bg-white);
+    transition: var(--ds-transition);
+    outline: none;
+}
+
+.ds-form-field input:focus,
+.ds-form-field textarea:focus {
+    border-color: var(--ds-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.ds-form-field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.ds-field-error {
+    font-size: var(--ds-font-size-xs);
+    color: var(--ds-danger);
+    margin-top: var(--ds-space-xs);
+}
+
+.ds-form-error {
+    background: var(--ds-danger);
+    color: white;
+    padding: var(--ds-space-md);
+    border-radius: var(--ds-radius-md);
+    margin-bottom: var(--ds-space-lg);
+    font-size: var(--ds-font-size-sm);
+    text-align: center;
+}
+
+.ds-submit-button {
+    padding: var(--ds-space-md) var(--ds-space-xl);
+    background: var(--ds-primary);
+    color: white;
+    border: none;
+    border-radius: var(--ds-radius-lg);
+    font-size: var(--ds-font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--ds-transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-sm);
+    min-height: 48px;
+}
+
+.ds-submit-button:hover:not(:disabled) {
+    background: var(--ds-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ds-button-text,
+.ds-button-loading {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-sm);
+}
+
+.ds-button-loading {
+    display: none;
+}
+
+.ds-button-loading:not([hidden]) {
+    display: flex;
+}
+
+.ds-button-text:not([hidden]) ~ .ds-button-loading {
+    display: none;
+}
+
+.ds-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: var(--ds-radius-full);
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+    Responsive Design
+    ============================================ */
+@media (max-width: 480px) {
+    .ds-chat-bubble {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .ds-chat-widget {
+        bottom: 80px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+        height: calc(100vh - 100px);
+        max-height: calc(100vh - 100px);
+        border-radius: var(--ds-radius-xl);
+    }
+
+    .ds-modal {
+        padding: var(--ds-space-md);
+    }
+
+    .ds-modal-content {
+        max-width: none;
+    }
+}
+
+/* ============================================
+   Chat Header - Modern Design
+   ============================================ */
+.ds-chat-header {
+    background: var(--ds-primary-gradient) !important;
+    color: var(--ds-text-white) !important;
+    padding: 16px 20px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15) !important;
+}
+
+.ds-header-profile {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex: 1 !important;
+}
+
+.ds-avatar-container {
+    position: relative !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 22px !important;
+    box-shadow: var(--ds-shadow-gloss) !important;
+}
+
+.ds-status-dot {
+    position: absolute !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    width: 12px !important;
+    height: 12px !important;
+    background: var(--ds-success) !important;
+    border: 2px solid white !important;
+    border-radius: 50% !important;
+    animation: ds-status-pulse 2s var(--ds-easing-in-out) infinite !important;
+}
+
+.ds-header-info h3 {
+    margin: 0 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: var(--ds-text-white) !important;
+    line-height: 1.2 !important;
+}
+
+.ds-header-info span {
+    display: block !important;
+    font-size: 13px !important;
+    opacity: 0.9 !important;
+    margin-top: 2px !important;
+}
+
+.ds-close-chat {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: none !important;
+    border-radius: var(--ds-radius-sm) !important;
+    width: 36px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    color: white !important;
+    transition: all var(--ds-transition-base) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    outline: none !important;
+    flex-shrink: 0 !important;
+}
+
+.ds-close-chat:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: rotate(90deg) !important;
+}
+
+.ds-close-chat:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* ============================================
+   Messages Container - Chat Body
+   ============================================ */
+#ds-chat-body {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 20px !important;
+    background: var(--ds-bg-light) !important;
+    direction: rtl !important;
+    text-align: right !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+/* Custom scrollbar */
+#ds-chat-body::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+#ds-chat-body::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+#ds-chat-body::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1) !important;
+    border-radius: 3px !important;
+}
+
+#ds-chat-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ============================================
+   Messages - User & Assistant
+   ============================================ */
+.ds-message-row {
+    display: flex !important;
+    margin-bottom: 4px !important;
+    animation: ds-message-appear 0.3s var(--ds-easing-out) !important;
+}
+
+.ds-message-row.user {
+    justify-content: flex-start !important;
+}
+
+.ds-message-row.assistant {
+    justify-content: flex-end !important;
+}
+
+.ds-chat-message {
+    max-width: 75% !important;
+    padding: 12px 14px !important;
+    border-radius: var(--ds-radius-lg) !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    word-wrap: break-word !important;
+    box-shadow: var(--ds-shadow-sm) !important;
+    animation: ds-message-bounce 0.4s var(--ds-easing-bounce) !important;
+}
+
+.ds-message-row.user .ds-chat-message {
+    background: var(--ds-primary) !important;
+    color: white !important;
+    border-radius: var(--ds-radius-lg) var(--ds-radius-sm) var(--ds-radius-lg) var(--ds-radius-lg) !important;
+}
+
+.ds-message-row.assistant .ds-chat-message {
+    background: white !important;
+    color: var(--ds-text-primary) !important;
+    border-radius: var(--ds-radius-sm) var(--ds-radius-lg) var(--ds-radius-lg) var(--ds-radius-lg) !important;
+    border: 1px solid var(--ds-border-light) !important;
+}
+
+/* ============================================
+   Lead Modal - Modern Design
+   ============================================ */
+#ds-lead-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.4) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: var(--ds-z-modal) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity var(--ds-transition-base) !important;
+}
+
+#ds-lead-modal[data-open="true"] {
+    opacity: 1 !important;
+    pointer-events: all !important;
+}
+
+#ds-lead-modal-content {
+    background: white !important;
+    border-radius: var(--ds-radius-xl) !important;
+    padding: 40px 32px !important;
+    max-width: 420px !important;
+    width: 90vw !important;
+    box-shadow: var(--ds-shadow-xl) !important;
+    animation: ds-modal-appear 0.4s var(--ds-easing-bounce) !important;
+    position: relative !important;
+    text-align: center !important;
+    direction: rtl !important;
+}
+
+.ds-modal-close-btn {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 32px !important;
+    cursor: pointer !important;
+    color: var(--ds-text-tertiary) !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all var(--ds-transition-base) !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+}
+
+.ds-modal-close-btn:hover {
+    color: var(--ds-text-primary) !important;
+    transform: rotate(90deg) !important;
+}
+
+.ds-lead-icon {
+    font-size: 64px !important;
+    margin-bottom: 16px !important;
+    animation: ds-bounce-animation 0.6s var(--ds-easing-bounce) !important;
+}
+
+#ds-lead-modal-content h2 {
+    margin: 0 0 8px 0 !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: var(--ds-text-primary) !important;
+}
+
+#ds-lead-modal-content p {
+    margin: 0 0 24px 0 !important;
+    font-size: 14px !important;
+    color: var(--ds-text-secondary) !important;
+    line-height: 1.6 !important;
+}
+
+/* ============================================
+   Form Styles - Modern Input
+   ============================================ */
+#ds-lead-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+}
+
+.ds-form-group {
+    position: relative !important;
+    text-align: right !important;
+}
+
+.ds-lead-input {
+    width: 100% !important;
+    padding: 12px 16px !important;
+    border: 2px solid var(--ds-border) !important;
+    border-radius: var(--ds-radius-md) !important;
+    font-size: 14px !important;
+    font-family: var(--ds-font-family) !important;
+    color: var(--ds-text-primary) !important;
+    background: white !important;
+    transition: all var(--ds-transition-base) !important;
+    box-shadow: var(--ds-shadow-xs) !important;
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+.ds-lead-input::placeholder {
+    color: var(--ds-text-tertiary) !important;
+}
+
+.ds-lead-input:focus {
+    outline: none !important;
+    border-color: var(--ds-primary) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1), var(--ds-shadow-md) !important;
+    background: white !important;
+}
+
+.ds-lead-input:invalid:not(:placeholder-shown) {
+    border-color: var(--ds-danger) !important;
+}
+
+/* ============================================
+   Button Styles - Premium Design
+   ============================================ */
+.ds-lead-submit {
+    width: 100% !important;
+    padding: 12px 20px !important;
+    background: var(--ds-primary-gradient) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: var(--ds-radius-md) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    font-family: var(--ds-font-family) !important;
+    cursor: pointer !important;
+    transition: all var(--ds-transition-base) !important;
+    box-shadow: var(--ds-shadow-md) !important;
+    outline: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 12px 20px !important;
+    margin: 0 !important;
+}
+
+.ds-lead-submit:hover {
+    background: var(--ds-primary-gradient-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--ds-shadow-lg) !important;
+}
+
+.ds-lead-submit:active {
+    transform: translateY(0) !important;
+}
+
+.ds-lead-submit:focus {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25), var(--ds-shadow-lg) !important;
+}
+
+.ds-lead-submit:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+/* ============================================
+   Message Input - Modern Design
+   ============================================ */
+#ds-message-input-area {
+    padding: 16px !important;
+    background: white !important;
+    border-top: 1px solid var(--ds-border) !important;
+    display: flex !important;
+    gap: 8px !important;
+    align-items: flex-end !important;
+}
+
+#ds-message-input {
+    flex: 1 !important;
+    padding: 10px 14px !important;
+    border: 2px solid var(--ds-border) !important;
+    border-radius: var(--ds-radius-md) !important;
+    font-size: 14px !important;
+    font-family: var(--ds-font-family) !important;
+    color: var(--ds-text-primary) !important;
+    background: var(--ds-bg-lighter) !important;
+    resize: none !important;
+    min-height: 40px !important;
+    max-height: 100px !important;
+    direction: rtl !important;
+    text-align: right !important;
+    transition: all var(--ds-transition-base) !important;
+    box-shadow: var(--ds-shadow-xs) !important;
+}
+
+#ds-message-input:focus {
+    outline: none !important;
+    border-color: var(--ds-primary) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+    background: white !important;
+}
+
+/* ============================================
+   Animations & Keyframes
+   ============================================ */
+@keyframes ds-widget-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes ds-modal-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes ds-message-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ds-message-bounce {
+    0% {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes ds-bounce-animation {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes ds-pulse-animation {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+@keyframes ds-status-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes ds-typing {
+    0%, 60%, 100% { opacity: 0.5; }
+    30% { opacity: 1; }
+}
+
+/* ============================================
+   Typing Indicator
+   ============================================ */
+.ds-typing-indicator {
+    display: flex !important;
+    gap: 4px !important;
+    padding: 12px 14px !important;
+}
+
+.ds-typing-dot {
+    width: 8px !important;
+    height: 8px !important;
+    background: var(--ds-text-tertiary) !important;
+    border-radius: 50% !important;
+    animation: ds-typing 1.4s infinite !important;
+}
+
+.ds-typing-dot:nth-child(2) {
+    animation-delay: 0.2s !important;
+}
+
+.ds-typing-dot:nth-child(3) {
+    animation-delay: 0.4s !important;
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border-width: 0 !important;
+}
+
+.ds-spinner {
+    display: inline-block !important;
+    width: 14px !important;
+    height: 14px !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 50% !important;
+    border-top-color: white !important;
+    animation: spin 0.8s linear infinite !important;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

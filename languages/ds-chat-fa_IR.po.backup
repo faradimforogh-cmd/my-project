@@ -1,0 +1,126 @@
+# ترجمه DeepSeek AI Chat برای فارسی
+# Copyright (C) 2025 تیم DeepSeek Chat
+# این فایل تحت همان لایسنس بسته DeepSeek AI Chat توزیع می‌شود
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DeepSeek AI Chat 4.2.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-02\n"
+"PO-Revision-Date: 2025-01-02\n"
+"Last-Translator: تیم DeepSeek Chat\n"
+"Language-Team: فارسی\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 2.4.1\n"
+
+#: admin/pages/analytics.php:21
+msgid "Analytics Dashboard"
+msgstr "داشبورد تحلیل و آمار"
+
+#: admin/pages/analytics.php:25
+msgid "Period:"
+msgstr "دوره:"
+
+#: admin/pages/analytics.php:27
+msgid "Last 24 Hours"
+msgstr "۲۴ ساعت گذشته"
+
+#: admin/pages/analytics.php:28
+msgid "Last 7 Days"
+msgstr "۷ روز گذشته"
+
+#: admin/pages/analytics.php:29
+msgid "Last 30 Days"
+msgstr "۳۰ روز گذشته"
+
+#: admin/pages/analytics.php:30
+msgid "Last 90 Days"
+msgstr "۹۰ روز گذشته"
+
+#: admin/pages/analytics.php:31
+msgid "Last Year"
+msgstr "سال گذشته"
+
+#: admin/pages/analytics.php:40
+msgid "Total Conversations"
+msgstr "کل مکالمات"
+
+#: admin/pages/analytics.php:48
+msgid "Total Messages"
+msgstr "کل پیام‌ها"
+
+#: admin/pages/analytics.php:56
+msgid "Total Leads"
+msgstr "کل مخاطبین"
+
+#: admin/pages/analytics.php:64
+msgid "Conversion Rate"
+msgstr "نرخ تبدیل"
+
+#: admin/pages/analytics.php:72
+msgid "Avg Duration"
+msgstr "مدت‌زمان متوسط"
+
+#: admin/pages/analytics.php:80
+msgid "Avg Messages/Conv"
+msgstr "میانگین پیام‌ها در مکالمه"
+
+#: admin/pages/analytics.php:90
+msgid "Message Trends"
+msgstr "روند پیام‌ها"
+
+#: admin/pages/analytics.php:96
+msgid "Language Distribution"
+msgstr "توزیع زبان‌ها"
+
+#: admin/pages/analytics.php:105
+msgid "Top Agents"
+msgstr "بهترین عامل‌ها"
+
+#: admin/pages/analytics.php:109
+msgid "Agent"
+msgstr "عامل"
+
+#: admin/pages/analytics.php:110
+msgid "Messages"
+msgstr "پیام‌ها"
+
+#: admin/pages/analytics.php:111
+msgid "Conversations"
+msgstr "مکالمات"
+
+#: admin/pages/analytics.php:132
+msgid "No data available"
+msgstr "داده‌ای موجود نیست"
+
+#: includes/class-analytics-manager.php
+msgid "Analytics"
+msgstr "تحلیل و آمار"
+
+#: includes/class-analytics-manager.php
+msgid "Unique Visitors"
+msgstr "بازدیدکنندگان منحصر به فرد"
+
+#: includes/class-analytics-manager.php
+msgid "Messages Sent"
+msgstr "پیام‌های ارسال‌شده"
+
+#: includes/class-analytics-manager.php
+msgid "Average Response Time"
+msgstr "میانگین زمان پاسخ"
+
+#: includes/class-analytics-manager.php
+msgid "User Satisfaction"
+msgstr "رضایت کاربر"
+
+#: deepseek-chat-plugin.php
+msgid "DeepSeek AI Chat"
+msgstr "چت هوشمند DeepSeek"
+
+#: deepseek-chat-plugin.php
+msgid "An intelligent assistant for WordPress with multi-provider AI support"
+msgstr "یک دستیار هوشمند برای وردپرس با پشتیبانی از چندین فراهم‌کننده هوش مصنوعی"

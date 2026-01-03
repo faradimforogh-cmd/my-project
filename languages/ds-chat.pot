@@ -1,0 +1,122 @@
+# Translation Template for DeepSeek AI Chat
+# Copyright (C) 2025 DeepSeek Chat Team
+# This file is distributed under the same license as the DeepSeek AI Chat package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DeepSeek AI Chat 4.2.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-01-02\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin/pages/analytics.php:21
+msgid "Analytics Dashboard"
+msgstr ""
+
+#: admin/pages/analytics.php:25
+msgid "Period:"
+msgstr ""
+
+#: admin/pages/analytics.php:27
+msgid "Last 24 Hours"
+msgstr ""
+
+#: admin/pages/analytics.php:28
+msgid "Last 7 Days"
+msgstr ""
+
+#: admin/pages/analytics.php:29
+msgid "Last 30 Days"
+msgstr ""
+
+#: admin/pages/analytics.php:30
+msgid "Last 90 Days"
+msgstr ""
+
+#: admin/pages/analytics.php:31
+msgid "Last Year"
+msgstr ""
+
+#: admin/pages/analytics.php:40
+msgid "Total Conversations"
+msgstr ""
+
+#: admin/pages/analytics.php:48
+msgid "Total Messages"
+msgstr ""
+
+#: admin/pages/analytics.php:56
+msgid "Total Leads"
+msgstr ""
+
+#: admin/pages/analytics.php:64
+msgid "Conversion Rate"
+msgstr ""
+
+#: admin/pages/analytics.php:72
+msgid "Avg Duration"
+msgstr ""
+
+#: admin/pages/analytics.php:80
+msgid "Avg Messages/Conv"
+msgstr ""
+
+#: admin/pages/analytics.php:90
+msgid "Message Trends"
+msgstr ""
+
+#: admin/pages/analytics.php:96
+msgid "Language Distribution"
+msgstr ""
+
+#: admin/pages/analytics.php:105
+msgid "Top Agents"
+msgstr ""
+
+#: admin/pages/analytics.php:109
+msgid "Agent"
+msgstr ""
+
+#: admin/pages/analytics.php:110
+msgid "Messages"
+msgstr ""
+
+#: admin/pages/analytics.php:111
+msgid "Conversations"
+msgstr ""
+
+#: admin/pages/analytics.php:132
+msgid "No data available"
+msgstr ""
+
+#: includes/class-analytics-manager.php
+msgid "Analytics"
+msgstr ""
+
+#: includes/class-analytics-manager.php
+msgid "Unique Visitors"
+msgstr ""
+
+#: includes/class-analytics-manager.php
+msgid "Messages Sent"
+msgstr ""
+
+#: includes/class-analytics-manager.php
+msgid "Average Response Time"
+msgstr ""
+
+#: includes/class-analytics-manager.php
+msgid "User Satisfaction"
+msgstr ""
+
+#: deepseek-chat-plugin.php
+msgid "DeepSeek AI Chat"
+msgstr ""
+
+#: deepseek-chat-plugin.php
+msgid "An intelligent assistant for WordPress with multi-provider AI support"
+msgstr ""

@@ -1,0 +1,2069 @@
+/**
+ * DeepSeek Chat Widget Styles
+ * Modern UI/UX Design (Glassmorphism, Responsive, RTL)
+ * * @package DeepSeek_Chat
+ * @version 4.3.0
+ * @path assets/css/chat-style.css
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* رنگ‌های اصلی و مدرن */
+    --ds-primary: #2563eb;
+    --ds-primary-gradient: linear-gradient(135deg, #2563eb, #1d4ed8);
+    --ds-secondary: #64748b;
+    --ds-bg-body: #ffffff;
+    --ds-bg-chat: #f8fafc;
+    --ds-bg-input: #ffffff;
+    --ds-text-main: #0f172a;
+    --ds-text-light: #64748b;
+    --ds-border-color: #e2e8f0;
+    
+    /* سایه‌ها و افکت‌ها */
+    --ds-shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --ds-shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+    --ds-shadow-input: 0 2px 12px rgba(0,0,0,0.04);
+    --ds-radius-lg: 20px;
+    --ds-radius-md: 12px;
+    --ds-radius-sm: 8px;
+    
+    /* تایپوگرافی */
+    --ds-font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    
+    /* لایه‌ها */
+    --ds-z-modal: 9999999;
+    --ds-z-widget: 9999998;
+    --ds-z-bubble: 9999990;
+    
+    /* Animation Timing */
+    --ds-transition-fast: 150ms;
+    --ds-transition-base: 250ms;
+    --ds-transition-slow: 350ms;
+    
+    /* Easing Functions */
+    --ds-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ds-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ds-ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ds-ease-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ریست استایل‌ها برای جلوگیری از تداخل با قالب */
+#ds-chat-container {
+    direction: rtl;
+    text-align: right;
+    font-family: var(--ds-font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#ds-chat-container, #ds-chat-container * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Skip to Content Link */
+.ds-skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--ds-primary);
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    z-index: 100000000;
+}
+
+.ds-skip-link:focus {
+    top: 0;
+}
+
+/* =========================================
+    دکمه شناور (Bubble) - طراحی مدرن
+    ========================================= */
+#ds-chat-bubble {
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    left: auto !important;
+    width: 64px !important;
+    height: 64px !important;
+    background: var(--ds-primary-gradient) !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35),
+                0 0 0 0 rgba(37, 99, 235, 0.4) !important;
+    z-index: var(--ds-z-bubble) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all var(--ds-transition-slow) var(--ds-ease-bounce) !important;
+    border: none !important;
+    outline: none !important;
+    position: relative !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Position Classes for Bubble */
+.ds-position-bottom-right {
+    bottom: 30px !important;
+    right: 30px !important;
+    left: auto !important;
+    top: auto !important;
+}
+
+.ds-position-bottom-left {
+    bottom: 30px !important;
+    left: 30px !important;
+    right: auto !important;
+    top: auto !important;
+}
+
+.ds-position-top-right {
+    top: 30px !important;
+    right: 30px !important;
+    left: auto !important;
+    bottom: auto !important;
+}
+
+.ds-position-top-left {
+    top: 30px !important;
+    left: 30px !important;
+    right: auto !important;
+    bottom: auto !important;
+}
+
+#ds-chat-bubble::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+#ds-chat-bubble:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+#ds-chat-bubble:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 12px 40px rgba(37, 99, 235, 0.5),
+                0 0 0 8px rgba(37, 99, 235, 0.1);
+}
+
+#ds-chat-bubble:active {
+    transform: scale(0.95);
+}
+
+#ds-chat-bubble:focus {
+    outline: 3px solid rgba(37, 99, 235, 0.5);
+    outline-offset: 2px;
+}
+
+#ds-chat-bubble svg {
+    width: 32px;
+    height: 32px;
+    color: white;
+    transition: transform var(--ds-transition-base) var(--ds-ease-in-out);
+}
+
+#ds-chat-bubble.ds-bubble-active {
+    transform: rotate(90deg) scale(0.9);
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#ds-chat-bubble.ds-bubble-active svg {
+    color: var(--ds-text-main);
+    transform: rotate(-90deg); /* اصلاح چرخش آیکون */
+}
+
+/* =========================================
+    ویجت اصلی چت (Widget) - طراحی مدرن
+    ========================================= */
+#ds-chat-widget {
+    position: fixed !important;
+    bottom: 110px !important;
+    right: 30px !important;
+    left: auto !important;
+    width: 350px !important;
+    height: 500px !important;
+    max-height: calc(100vh - 140px) !important;
+    background: var(--ds-bg-body) !important;
+    border-radius: var(--ds-radius-lg) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    z-index: var(--ds-z-widget) !important;
+    display: none; /* JS Toggle */
+    flex-direction: column !important;
+    overflow: hidden !important;
+    transform-origin: bottom right !important;
+    animation: dsSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    border: 1px solid rgba(0,0,0,0.05) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    direction: rtl !important;
+    text-align: right !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Position Classes for Widget */
+.ds-position-bottom-right {
+    bottom: 110px !important;
+    right: 30px !important;
+    left: auto !important;
+    top: auto !important;
+    transform-origin: bottom right !important;
+}
+
+.ds-position-bottom-left {
+    bottom: 110px !important;
+    left: 30px !important;
+    right: auto !important;
+    top: auto !important;
+    transform-origin: bottom left !important;
+}
+
+.ds-position-top-right {
+    top: 110px !important;
+    right: 30px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform-origin: top right !important;
+}
+
+.ds-position-top-left {
+    top: 110px !important;
+    left: 30px !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform-origin: top left !important;
+}
+
+/* Size Classes for Widget */
+.ds-size-small {
+    width: 300px !important;
+    height: 400px !important;
+}
+
+.ds-size-medium {
+    width: 350px !important;
+    height: 500px !important;
+}
+
+.ds-size-large {
+    width: 400px !important;
+    height: 600px !important;
+}
+
+/* No Animations Class */
+.ds-no-animations,
+.ds-no-animations *,
+.ds-no-animations *::before,
+.ds-no-animations *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
+
+@keyframes dsSlideIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px) scale(0.9) rotate(-2deg);
+        filter: blur(10px);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1) rotate(0deg);
+        filter: blur(0);
+    }
+}
+
+/* هدر ویجت - طراحی مدرن */
+.ds-chat-header {
+    background: var(--ds-primary-gradient);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.ds-chat-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.ds-header-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ds-avatar-container {
+    position: relative;
+    width: 44px;
+    height: 44px;
+}
+
+.ds-header-avatar {
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.ds-header-avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.ds-status-dot {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background: #10b981;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+.ds-header-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+    line-height: 1.4;
+}
+
+.ds-header-info span {
+    font-size: 12px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.ds-close-chat {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.ds-close-chat::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+
+.ds-close-chat:hover::before {
+    width: 100px;
+    height: 100px;
+}
+
+.ds-close-chat:hover {
+    background: rgba(255,255,255,0.25);
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ds-close-chat:active {
+    transform: rotate(90deg) scale(0.95);
+}
+
+/* بدنه چت - طراحی مدرن */
+.ds-chat-body {
+    flex: 1;
+    padding: 24px 20px;
+    background: linear-gradient(to bottom, 
+        var(--ds-bg-chat) 0%, 
+        rgba(248, 250, 252, 0.5) 100%);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-behavior: smooth;
+    position: relative;
+}
+
+/* اسکرول بار زیبا و مدرن */
+.ds-chat-body::-webkit-scrollbar { 
+    width: 6px; 
+} 
+.ds-chat-body::-webkit-scrollbar-track { 
+    background: transparent;
+    border-radius: 10px;
+} 
+.ds-chat-body::-webkit-scrollbar-thumb { 
+    background: linear-gradient(to bottom, 
+        rgba(37, 99, 235, 0.3), 
+        rgba(37, 99, 235, 0.5));
+    border-radius: 10px;
+    transition: background 0.3s ease;
+} 
+.ds-chat-body::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, 
+        rgba(37, 99, 235, 0.5), 
+        rgba(37, 99, 235, 0.7));
+}
+
+/* پیام‌ها */
+.ds-message-row {
+    display: flex;
+    width: 100%;
+    margin-bottom: 4px;
+}
+
+.ds-message-row.user { 
+    justify-content: flex-start !important; /* راست چین (RTL) */
+    direction: rtl;
+} 
+.ds-message-row.assistant { 
+    justify-content: flex-end !important; /* چپ چین */
+    direction: rtl;
+}
+
+.ds-chat-message {
+    max-width: 80%;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.7;
+    position: relative;
+    word-wrap: break-word;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08),
+                0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+    animation: messageSlideIn 0.3s ease-out;
+}
+
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.ds-chat-message:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12),
+                0 2px 4px rgba(0, 0, 0, 0.06);
+    transform: translateY(-1px);
+}
+
+.ds-message-row.user .ds-chat-message {
+    background: var(--ds-primary-gradient) !important;
+    color: white !important;
+    border-radius: 20px 20px 6px 20px !important;
+    text-align: right !important;
+    direction: rtl !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25),
+                0 2px 4px rgba(37, 99, 235, 0.15) !important;
+}
+
+.ds-message-row.assistant .ds-chat-message {
+    background: white !important;
+    color: var(--ds-text-main) !important;
+    border-radius: 20px 20px 20px 6px !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    text-align: right !important;
+    direction: rtl !important;
+}
+
+/* Message Timestamp */
+.ds-message-time {
+    font-size: 11px;
+    opacity: 0.6;
+    margin-top: 6px;
+    display: block;
+    font-weight: 400;
+}
+
+.ds-message-row.user .ds-message-time {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.ds-message-row.assistant .ds-message-time {
+    color: var(--ds-text-light);
+}
+
+/* Message Actions */
+.ds-message-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.ds-chat-message:hover .ds-message-actions {
+    opacity: 1;
+}
+
+.ds-message-action-btn {
+    background: rgba(0, 0, 0, 0.05);
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ds-text-light);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ds-message-action-btn:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--ds-primary);
+    transform: scale(1.05);
+}
+
+.ds-message-row.user .ds-message-action-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.ds-message-row.user .ds-message-action-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+/* سوالات پیشنهادی (Chips) */
+.ds-starters-container {
+    padding: 0 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* چپ چین برای RTL */
+    gap: 8px;
+}
+
+.ds-starters-title {
+    font-size: 11px;
+    color: var(--ds-text-light);
+    margin-bottom: 4px;
+    padding-right: 5px;
+}
+
+.ds-starter-chip {
+    background: white;
+    color: var(--ds-primary);
+    border: 2px solid var(--ds-primary);
+    border-radius: 24px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+    max-width: fit-content;
+    text-align: right;
+    position: relative;
+    overflow: hidden;
+}
+
+.ds-starter-chip::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: var(--ds-primary);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+    z-index: 0;
+}
+
+.ds-starter-chip > * {
+    position: relative;
+    z-index: 1;
+}
+
+.ds-starter-chip:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.ds-starter-chip:hover {
+    background: var(--ds-primary-gradient);
+    color: white;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3),
+                0 2px 8px rgba(37, 99, 235, 0.2);
+    border-color: transparent;
+}
+
+.ds-starter-chip:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+/* فوتر (ورودی پیام) - طراحی مدرن */
+.ds-chat-footer {
+    padding: 18px 20px;
+    background: linear-gradient(to top, 
+        rgba(255, 255, 255, 0.98) 0%, 
+        rgba(255, 255, 255, 0.95) 100%);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.ds-chat-footer.disabled {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.ds-chat-footer.disabled .ds-input-wrapper {
+    opacity: 0.5;
+    background: #f3f4f6 !important;
+}
+
+.ds-chat-footer.disabled #ds-message-input {
+    cursor: not-allowed !important;
+    color: #9ca3af !important;
+}
+
+.ds-chat-footer.disabled #ds-message-input::placeholder {
+    color: #d1d5db !important;
+}
+
+.ds-chat-footer.disabled #ds-chat-send {
+    opacity: 0.5;
+    cursor: not-allowed !important;
+}
+
+.ds-input-wrapper {    display: flex;    align-items: center;    gap: 8px;    background: var(--ds-bg-chat);    border-radius: 28px;    padding: 8px 8px 8px 18px;    border: 2px solid transparent;    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);    position: relative;}
+
+.ds-input-wrapper:focus-within {
+    background: white;
+    border-color: var(--ds-primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+                0 4px 12px rgba(37, 99, 235, 0.15);
+    transform: translateY(-1px);
+}
+
+#ds-message-input {
+    flex: 1;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    font-size: 14px !important;
+    color: var(--ds-text-main) !important;
+    direction: rtl !important;
+    text-align: right !important;
+    padding: 8px 0 !important;
+}
+
+#ds-message-input::placeholder {
+    color: #64748b;
+    font-weight: 500;
+}
+
+#ds-chat-send {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ds-primary-gradient);
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#ds-chat-send::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+#ds-chat-send:hover:not(:disabled)::before {
+    width: 200px;
+    height: 200px;
+}
+
+#ds-chat-send:hover:not(:disabled) {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+#ds-chat-send:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+#ds-chat-send:disabled {
+    background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.6;
+}
+
+#ds-chat-send svg {
+    width: 20px;
+    height: 20px;
+    transform: rotate(180deg); /* برای زبان فارسی */
+}
+
+/* =========================================
+   مودال دریافت اطلاعات (Lead Capture)
+   ========================================= */
+#ds-lead-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(6px);
+    z-index: var(--ds-z-modal);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#ds-lead-modal-content {
+    background: white;
+    width: 100%;
+    max-width: 360px;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    text-align: center;
+    position: relative;
+    animation: dsPopUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes dsPopUp {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.ds-lead-icon {
+    width: 60px;
+    height: 60px;
+    background: #eff6ff;
+    color: var(--ds-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 30px;
+}
+
+#ds-lead-modal-content h2 {
+    font-size: 20px;
+    color: var(--ds-text-main);
+    margin-bottom: 10px;
+}
+
+#ds-lead-modal-content p {
+    font-size: 14px;
+    color: var(--ds-text-light);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.ds-modal-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px; /* RTL check */
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: #cbd5e1;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.ds-lead-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--ds-border-color);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    transition: all 0.2s;
+    text-align: right;
+    outline: none;
+}
+
+.ds-lead-input:focus {
+    border-color: var(--ds-primary);
+    background: #f8fafc;
+}
+
+.ds-lead-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--ds-primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.ds-lead-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+/* Loading Dots - طراحی مدرن */
+.typing-dots { 
+    display: flex; 
+    gap: 6px; 
+    padding: 8px 6px; 
+    align-items: center;
+    justify-content: center;
+} 
+.typing-dots span { 
+    width: 8px; 
+    height: 8px; 
+    background: var(--ds-primary); 
+    border-radius: 50%; 
+    animation: typing 1.4s infinite ease-in-out both;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+} 
+.typing-dots span:nth-child(1) { 
+    animation-delay: -0.32s; 
+    background: var(--ds-primary);
+} 
+.typing-dots span:nth-child(2) { 
+    animation-delay: -0.16s;
+    background: var(--ds-primary);
+    opacity: 0.8;
+} 
+.typing-dots span:nth-child(3) {
+    background: var(--ds-primary);
+    opacity: 0.6;
+}
+@keyframes typing {    0%, 80%, 100% {        transform: scale(0.5) translateY(0);        opacity: 0.5;    }    40% {        transform: scale(1.2) translateY(-4px);        opacity: 1;    }}@keyframes typing-glow {    0%, 80%, 100% {        transform: translate(-50%, -50%) scale(0.8);        opacity: 0.3;    }    40% {        transform: translate(-50%, -50%) scale(1.4);        opacity: 0.8;    }}
+
+/* =========================================
+   Toast Notifications
+   ========================================= */
+.ds-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10000000;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 350px;
+}
+
+.ds-toast-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ds-toast-success {
+    border-left: 4px solid #10b981;
+}
+
+.ds-toast-error {
+    border-left: 4px solid #ef4444;
+}
+
+.ds-toast-info {
+    border-left: 4px solid #2563eb;
+}
+
+.ds-toast-warning {
+    border-left: 4px solid #f59e0b;
+}
+
+.ds-toast-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.ds-toast-message {
+    flex: 1;
+    font-size: 14px;
+    color: var(--ds-text-main);
+}
+
+/* =========================================
+   Loading States & Spinners
+   ========================================= */
+.ds-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.ds-btn-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Skeleton Loading */
+.ds-message-skeleton {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.ds-skeleton-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+.ds-skeleton-content {
+    flex: 1;
+}
+
+.ds-skeleton-line {
+    height: 12px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    animation: shimmer 1.5s infinite;
+}
+
+.ds-skeleton-line.short {
+    width: 60%;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* =========================================
+   Error Messages
+   ========================================= */
+.ds-error-banner {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 12px;
+    align-items: start;
+}
+
+.ds-error-icon {
+    width: 40px;
+    height: 40px;
+    background: #fee2e2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #dc2626;
+    flex-shrink: 0;
+}
+
+.ds-error-content h4 {
+    margin: 0 0 5px 0;
+    color: #991b1b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ds-error-content p {
+    margin: 0;
+    color: #7f1d1d;
+    font-size: 13px;
+}
+
+.ds-error-close {
+    margin-right: auto;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #dc2626;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+}
+
+/* Field Errors */
+.ds-field-error {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fecaca;
+    font-size: 0.8rem;
+    margin-top: 0;
+    animation: shake 0.3s;
+    font-weight: 500;
+}
+
+.ds-field-invalid {
+    border-color: rgba(252, 165, 165, 0.8) !important;
+    background: rgba(254, 202, 202, 0.1) !important;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Retry Button */
+.ds-retry-container {
+    text-align: center;
+    padding: 15px;
+    background: #fef3c7;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+.ds-retry-container p {
+    margin: 0 0 10px 0;
+    color: #92400e;
+    font-size: 13px;
+}
+
+.ds-retry-btn {
+    background: #f59e0b;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.ds-retry-btn:hover {
+    background: #d97706;
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   Responsive Design (موبایل، تبلت، دسکتاپ)
+   ========================================= */
+
+/* Tablet Portrait (481px - 768px) */
+@media (max-width: 768px) and (min-width: 481px) {
+    #ds-chat-widget {
+        width: 380px;
+        height: 620px;
+        max-height: calc(100vh - 100px);
+    }
+    
+    #ds-chat-bubble {
+        width: 60px;
+        height: 60px;
+        bottom: 25px;
+        right: 25px;
+    }
+    
+    #ds-chat-bubble svg {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .ds-chat-message {
+        max-width: 85%;
+        font-size: 14px;
+    }
+}
+
+/* Mobile Portrait (< 480px) */
+@media (max-width: 480px) {
+    #ds-chat-widget {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: 100vh !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        left: 0 !important;
+        top: 0 !important;
+        border-radius: 0 !important;
+        z-index: 99999999 !important;
+    }
+    
+    #ds-chat-bubble {
+        right: 20px !important;
+        left: auto !important;
+    }
+
+    .ds-chat-header {
+        padding: 15px;
+        padding-top: max(env(safe-area-inset-top), 20px);
+    }
+
+    .ds-chat-message {
+        max-width: 88%;
+        font-size: 15px;
+    }
+    
+    #ds-lead-modal-content {
+        max-width: 90%;
+        padding: 25px;
+    }
+}
+
+/* Mobile Landscape */
+@media (max-height: 500px) and (orientation: landscape) {
+    #ds-chat-widget {
+        height: 100vh;
+        max-height: 100vh;
+    }
+    
+    .ds-chat-header {
+        padding: 10px 15px;
+    }
+    
+    .ds-chat-body {
+        padding: 15px;
+    }
+    
+    .ds-chat-footer {
+        padding: 10px 15px calc(max(env(safe-area-inset-bottom), 10px) + 8px) 15px;
+    }
+    
+    #ds-chat-bubble {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+/* Tablet Landscape (769px - 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+    #ds-chat-widget {
+        width: 400px;
+        height: 640px;
+    }
+}
+
+/* Large Desktop (> 1920px) */
+@media (min-width: 1920px) {
+    #ds-chat-bubble {
+        width: 72px;
+        height: 72px;
+    }
+    
+    #ds-chat-bubble svg {
+        width: 36px;
+        height: 36px;
+    }
+    
+    #ds-chat-widget {
+        width: 450px;
+        height: 700px;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    #ds-chat-widget {
+        animation: none;
+    }
+    
+    .typing-dots span {
+        animation: none;
+        opacity: 0.5;
+    }
+    
+    #ds-chat-bubble {
+        transition: none;
+    }
+}
+
+/* =========================================
+   Dark Mode Support
+   ========================================= */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ds-bg-body: #0f172a;
+        --ds-bg-chat: #1e293b;
+        --ds-bg-input: #334155;
+        --ds-text-main: #f1f5f9;
+        --ds-text-light: #94a3b8;
+        --ds-border-color: #334155;
+    }
+    
+    #ds-chat-widget {
+        background: var(--ds-bg-body);
+        border-color: var(--ds-border-color);
+    }
+    
+    .ds-chat-body {
+        background: var(--ds-bg-chat);
+    }
+    
+    .ds-message-row.assistant .ds-chat-message {
+        background: #1e293b;
+        color: var(--ds-text-main);
+        border-color: var(--ds-border-color);
+    }
+    
+    .ds-chat-footer {
+        background: var(--ds-bg-body);
+        border-color: var(--ds-border-color);
+    }
+    
+    .ds-input-wrapper {
+        background: var(--ds-bg-input);
+    }
+    
+    #ds-message-input {
+        color: var(--ds-text-main);
+    }
+    
+    #ds-message-input::placeholder {
+        color: var(--ds-text-light);
+    }
+    
+    #ds-lead-modal-content {
+        background: var(--ds-bg-body);
+        color: var(--ds-text-main);
+    }
+    
+    .ds-lead-input {
+        background: var(--ds-bg-input);
+        color: var(--ds-text-main);
+        border-color: var(--ds-border-color);
+    }
+    
+    .ds-starter-chip {
+        background: var(--ds-bg-input);
+        border-color: var(--ds-primary);
+    }
+    
+    .ds-toast {
+        background: var(--ds-bg-body);
+        color: var(--ds-text-main);
+    }
+    
+    .ds-error-banner {
+        background: #7f1d1d;
+        border-color: #991b1b;
+    }
+    
+    .ds-error-content h4 {
+        color: #fecaca;
+    }
+    
+    .ds-error-content p {
+        color: #fca5a5;
+    }
+}
+
+/* Manual Dark Mode Toggle */
+[data-theme="dark"] {
+    --ds-bg-body: #0f172a;
+    --ds-bg-chat: #1e293b;
+    --ds-bg-input: #334155;
+    --ds-text-main: #f1f5f9;
+    --ds-text-light: #94a3b8;
+    --ds-border-color: #334155;
+}
+
+[data-theme="dark"] #ds-chat-widget {
+    background: var(--ds-bg-body);
+    border-color: var(--ds-border-color);
+}
+
+[data-theme="dark"] .ds-chat-body {
+    background: var(--ds-bg-chat);
+}
+
+[data-theme="dark"] .ds-message-row.assistant .ds-chat-message {
+    background: #1e293b;
+    color: var(--ds-text-main);
+    border-color: var(--ds-border-color);
+}
+
+[data-theme="dark"] .ds-chat-footer {
+    background: var(--ds-bg-body);
+    border-color: var(--ds-border-color);
+}
+
+[data-theme="dark"] .ds-input-wrapper {
+    background: var(--ds-bg-input);
+}
+
+[data-theme="dark"] #ds-message-input {
+    color: var(--ds-text-main);
+}
+
+[data-theme="dark"] #ds-message-input::placeholder {
+    color: var(--ds-text-light);
+}
+
+[data-theme="dark"] #ds-lead-modal-content {
+    background: var(--ds-bg-body);
+    color: var(--ds-text-main);
+}
+
+[data-theme="dark"] .ds-lead-input {
+    background: var(--ds-bg-input);
+    color: var(--ds-text-main);
+    border-color: var(--ds-border-color);
+}
+
+/* Dark Mode Toggle Button */
+.ds-theme-toggle {
+    display: none !important;
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--ds-transition-base) var(--ds-ease-in-out);
+}
+
+.ds-theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.ds-theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    color: white;
+}
+
+[data-theme="dark"] .sun-icon {
+    display: none;
+}
+
+[data-theme="light"] .moon-icon {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    .sun-icon {
+        display: block;
+    }
+    .moon-icon {
+        display: none;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .sun-icon {
+        display: none;
+    }
+    .moon-icon {
+        display: block;
+    }
+}
+
+/* =========================================
+   Language Selector
+   ========================================= */
+.ds-language-selector {
+    display: none !important;
+    position: relative;
+    margin-left: 10px;
+}
+
+.ds-lang-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all var(--ds-transition-base) var(--ds-ease-in-out);
+}
+
+.ds-lang-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.ds-lang-btn svg {
+    width: 12px;
+    height: 12px;
+    transition: transform var(--ds-transition-base) var(--ds-ease-in-out);
+}
+
+.ds-lang-btn[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.ds-lang-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: white;
+    border-radius: var(--ds-radius-sm);
+    box-shadow: var(--ds-shadow-lg);
+    min-width: 200px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    border: 1px solid var(--ds-border-color);
+}
+
+.ds-lang-dropdown.show {
+    display: block;
+}
+
+.ds-lang-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background var(--ds-transition-fast) var(--ds-ease-in-out);
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.ds-lang-item:last-child {
+    border-bottom: none;
+}
+
+.ds-lang-item:hover {
+    background: var(--ds-bg-hover);
+}
+
+.ds-lang-item.active {
+    background: var(--ds-bg-active);
+    color: var(--ds-primary);
+}
+
+.ds-lang-flag {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.ds-lang-name {
+    flex: 1;
+    font-size: 14px;
+}
+
+.ds-lang-check {
+    color: var(--ds-primary);
+    font-weight: 600;
+}
+
+/* RTL Support */
+.ds-rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+.ds-rtl .ds-lang-dropdown {
+    right: auto;
+    left: 0;
+}
+
+/* =========================================
+   Voice Input/Output
+   ========================================= */
+.ds-voice-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--ds-primary);
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--ds-transition-base) var(--ds-ease-in-out);
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+.ds-voice-btn:hover {
+    background: var(--ds-primary-hover);
+    transform: scale(1.05);
+}
+
+.ds-voice-btn.listening {
+    background: #ef4444;
+    animation: pulse-voice 1.5s ease-in-out infinite;
+}
+
+.ds-voice-btn.speaking {
+    background: #10b981;
+}
+
+.ds-voice-icon {
+    width: 20px;
+    height: 20px;
+    z-index: 1;
+}
+
+.ds-voice-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.3);
+    opacity: 0;
+    transition: opacity var(--ds-transition-base);
+}
+
+.ds-voice-pulse.active {
+    opacity: 1;
+    animation: pulse-ring 1.5s ease-out infinite;
+}
+
+@keyframes pulse-voice {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Speak Button for Messages */
+.ds-speak-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: rgba(37, 99, 235, 0.1);
+    border: none;
+    border-radius: 6px;
+    color: var(--ds-primary);
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all var(--ds-transition-fast) var(--ds-ease-in-out);
+}
+
+.ds-speak-btn:hover {
+    background: rgba(37, 99, 235, 0.2);
+}
+
+.ds-speak-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Voice Status Indicator */
+.ds-voice-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: rgba(37, 99, 235, 0.1);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--ds-primary);
+    margin-bottom: 8px;
+}
+
+.ds-voice-status.listening {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.ds-voice-status.speaking {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .ds-language-selector {
+        margin-left: 5px;
+    }
+    
+    .ds-lang-btn {
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+    
+    .ds-lang-dropdown {
+        min-width: 180px;
+    }
+    
+    .ds-voice-btn {
+        width: 36px;
+        height: 36px;
+        margin-left: 5px;
+    }
+}
+
+/* =========================================
+   فرم ثبت اطلاعات درون Widget
+   ========================================= */
+.ds-lead-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow-y: auto;
+    flex-grow: 1;
+    position: relative;
+}
+
+/* Background effects */
+.ds-lead-form-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.ds-lead-form-content {
+    text-align: center;
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.ds-lead-form-content h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.ds-lead-form-content p {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 30px;
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+.ds-lead-form-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.ds-lead-input-inline {
+    width: 100%;
+    padding: 15px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.95rem;
+    color: #1f2937;
+    background: rgba(255, 255, 255, 0.95);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: right;
+    direction: rtl;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.ds-lead-input-inline::placeholder {
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.ds-lead-input-inline:focus {
+    outline: none;
+    border-color: white;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.ds-lead-input-inline:focus::placeholder {
+    color: #d1d5db;
+}
+
+.ds-lead-form-inline label {
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+    display: block;
+}
+
+.ds-lead-form-inline textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #1f2937;
+    background: rgba(255, 255, 255, 0.95);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: right;
+    direction: rtl;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    resize: none;
+    min-height: 70px;
+}
+
+.ds-lead-form-inline textarea::placeholder {
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.ds-lead-form-inline textarea:focus {
+    outline: none;
+    border-color: white;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.ds-lead-submit-inline {
+    width: 100%;
+    padding: 16px 20px;
+    background: white;
+    color: #667eea;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    letter-spacing: 0.5px;
+}
+
+.ds-lead-submit-inline:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    background: #f8f9ff;
+}
+
+.ds-lead-submit-inline:active:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.ds-lead-submit-inline:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.ds-lead-submit-inline:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.ds-field-error {
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    text-align: right;
+    display: none;
+}
+
+.ds-form-group {
+    width: 100%;
+    text-align: right;
+    margin-bottom: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ds-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: ds-spin 0.6s linear infinite;
+}
+
+@keyframes ds-spin {
+    to { transform: rotate(360deg); }
+}
+ 
+/* Input Action Buttons */ 
+.ds-input-action-btn { 
+    background: none; 
+    border: none; 
+    color: var(--ds-text-light); 
+    width: 36px; 
+    height: 36px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; 
+    transition: all 0.2s ease; 
+    flex-shrink: 0; 
+} 
+ 
+.ds-input-action-btn:hover { 
+    background: rgba(37, 99, 235, 0.1); 
+    color: var(--ds-primary); 
+    transform: scale(1.1); 
+} 
+ 
+.ds-input-action-btn:active { 
+    transform: scale(0.95); 
+} 
+ 
+/* Emoji Panel */ 
+.ds-emoji-panel { 
+    position: absolute; 
+    bottom: 100%; 
+    right: 0; 
+    background: white; 
+    border-radius: 12px; 
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); 
+    padding: 12px; 
+    margin-bottom: 8px; 
+    z-index: 1000; 
+    animation: dsSlideUp 0.2s ease-out; 
+} 
+ 
+@keyframes dsSlideUp { 
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    } 
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    } 
+} 
+ 
+.ds-emoji-grid { 
+    display: grid; 
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 8px; 
+} 
+ 
+.ds-emoji { 
+    font-size: 24px; 
+    cursor: pointer; 
+    padding: 4px; 
+    border-radius: 6px; 
+    transition: all 0.2s ease; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+} 
+ 
+.ds-emoji:hover { 
+    background: rgba(37, 99, 235, 0.1); 
+    transform: scale(1.2); 
+}
+ 
+/* File Preview in Messages */ 
+.ds-file-preview { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    padding: 12px; 
+    background: rgba(37, 99, 235, 0.05); 
+    border-radius: 8px; 
+    border: 1px solid rgba(37, 99, 235, 0.1); 
+    margin-bottom: 8px; 
+} 
+ 
+.ds-file-icon { 
+    color: var(--ds-primary); 
+    flex-shrink: 0; 
+} 
+ 
+.ds-file-info { 
+    flex: 1; 
+    min-width: 0; 
+} 
+ 
+.ds-file-name { 
+    font-weight: 500; 
+    color: var(--ds-text-main); 
+    font-size: 14px; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+} 
+ 
+.ds-file-size { 
+    font-size: 12px; 
+    color: var(--ds-text-light); 
+    margin-top: 2px; 
+}
+
+

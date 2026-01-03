@@ -1,0 +1,16 @@
+parameters:
+    level: 5
+    paths:
+        - includes
+    excludePaths:
+        - includes/vendors/*
+        - tests/*
+    ignoreErrors:
+        - '#Function (wp_|get_|add_|apply_|do_|esc_|sanitize_|check_|current_user_|is_)#'
+        - '#Call to an undefined method wpdb::#'
+        - '#Access to an undefined property wpdb::#'
+    bootstrapFiles:
+        - tests/bootstrap.php
+    wordpress:
+        functionsFile: vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+

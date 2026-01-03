@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهنمای اشکال‌زدایی - ویجت چت</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Vazirmatn', Tahoma, sans-serif; 
+            background: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2563eb;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #1e40af;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        .step {
+            background: #f9fafb;
+            border-right: 4px solid #2563eb;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 10px 0;
+            direction: ltr;
+        }
+        .warning {
+            background: #fef3c7;
+            border-right: 4px solid #f59e0b;
+            color: #92400e;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #dcfce7;
+            border-right: 4px solid #22c55e;
+            color: #166534;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .error {
+            background: #fee2e2;
+            border-right: 4px solid #ef4444;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        th {
+            background: #f3f4f6;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .flow-item {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            font-weight: 500;
+        }
+        .flow-arrow {
+            font-size: 24px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 راهنمای اشکال‌زدایی - خطای "خطا در ارتباط با سرور"</h1>
+
+        <div class="warning">
+            ⚠️ <strong>مشکل:</strong> ویجت چت با Server متصل نمی‌شود و خطای "خطا در ارتباط با سرور" ظاهر می‌شود.
+        </div>
+
+        <h2>1️⃣ بررسی Console Browser</h2>
+        <p>اولین قدم: باز کردن Console مرورگر برای دیدن خطاها</p>
+        <div class="step">
+            <strong>مرحله:</strong>
+            <ol>
+                <li>صفحه وب‌سایت را در مرورگر باز کنید</li>
+                <li>کلید <code>F12</code> یا <code>Ctrl+Shift+I</code> را فشار دهید</li>
+                <li>به تب <code>Console</code> بروید</li>
+                <li>فرم Lead را submit کنید</li>
+                <li>پیام‌های DEBUG را ببینید</li>
+            </ol>
+        </div>
+
+        <h2>2️⃣ پیام‌های DEBUG قابل انتظار</h2>
+        <p>بعد از submit فرم Lead، باید این پیام‌ها را بببینید:</p>
+        <div class="code-block">
+Lead submitted successfully. Lead ID: 123
+Stored in localStorage: 123
+        </div>
+
+        <div class="success">
+            ✅ اگر این پیام‌ها ظاهر شد = Lead ثبت شد!
+        </div>
+
+        <h2>3️⃣ اگر Lead ID تنظیم نشد</h2>
+        <p>اگر پیام DEBUG ظاهر نشد، مشکل در سرور است:</p>
+
+        <div class="step">
+            <strong>بررسی موارد:</strong>
+            <ul>
+                <li>آیا نام و شماره صحیح وارد شد؟</li>
+                <li>آیا نشست AJAX صحیح فرستاده شد؟</li>
+                <li>آیا Database connected است؟</li>
+                <li>آیا Permission‌های فایل درست است؟</li>
+            </ul>
+        </div>
+
+        <h2>4️⃣ بررسی Network</h2>
+        <p>برای دیدن درخواست AJAX:</p>
+        <div class="step">
+            <ol>
+                <li>Console را باز کنید</li>
+                <li>به تب <code>Network</code> بروید</li>
+                <li>فرم Lead را submit کنید</li>
+                <li>درخواستی با نام <code>admin-ajax.php</code> را دنبال کنید</li>
+                <li>روی آن کلیک کنید و <code>Response</code> را بررسی کنید</li>
+            </ol>
+        </div>
+
+        <h2>5️⃣ Response متوقع</h2>
+        <p>Response باید یکی از این‌ها باشد:</p>
+
+        <h3>✅ موفق:</h3>
+        <div class="code-block">
+{
+  "success": true,
+  "data": {
+    "lead_id": 123,
+    "message": "ثبت شد."
+  }
+}
+        </div>
+
+        <h3>❌ ناموفق:</h3>
+        <div class="code-block">
+{
+  "success": false,
+  "data": {
+    "message": "شماره تماس نامعتبر است"
+  }
+}
+        </div>
+
+        <h2>6️⃣ جریان کامل</h2>
+        <div class="flow">
+            <div class="flow-item">1. Lead Form Submit</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">2. AJAX Request</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">3. Server Processing</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">4. Lead ID Return</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">5. Chat Open</div>
+        </div>
+
+        <h2>7️⃣ مشکلات رایج</h2>
+
+        <h3>مشکل: "خطا در ارتباط با سرور"</h3>
+        <div class="error">
+            ❌ <strong>علت 1:</strong> WordPress REST API disabled است
+        </div>
+        <div class="step">
+            <strong>حل:</strong>
+            <ol>
+                <li>داشبورد WordPress → تنظیمات</li>
+                <li>چک کنید REST API enabled است</li>
+                <li>یا از طریق FTP فایل <code>wp-config.php</code> را بررسی کنید</li>
+            </ol>
+        </div>
+
+        <div class="error">
+            ❌ <strong>علت 2:</strong> Nonce منقضی است
+        </div>
+        <div class="step">
+            <strong>حل:</strong>
+            <ol>
+                <li>صفحه را Refresh کنید</li>
+                <li>مجدداً تلاش کنید</li>
+            </ol>
+        </div>
+
+        <div class="error">
+            ❌ <strong>علت 3:</strong> Rate limiting فعال است
+        </div>
+        <div class="step">
+            <strong>حل:</strong>
+            <ol>
+                <li>چند دقیقه صبر کنید</li>
+                <li>مجدداً تلاش کنید</li>
+                <li>یا rate limiting را غیرفعال کنید</li>
+            </ol>
+        </div>
+
+        <h2>8️⃣ اگر مشکل حل نشد</h2>
+        <div class="warning">
+            ⚠️ مراحل troubleshooting:
+        </div>
+        <table>
+            <tr>
+                <th>مرحله</th>
+                <th>چک کردن</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>آیا Console خطایی دارد؟ (بررسی قرمز پیام‌ها)</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>آیا Network response 2xx status دارد؟</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>آیا leadId در code تنظیم شد؟ (console.log)</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>آیا localStorage دارای lead_id است؟</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>آیا Server logs خطایی دارد؟ (wp-content/debug.log)</td>
+            </tr>
+        </table>
+
+        <h2>9️⃣ تست واحد (Unit Test)</h2>
+        <p>اگر مشکل حل نشد، این کد را در Console اجرا کنید:</p>
+        <div class="code-block">
+// Test 1: Check if DSChat object exists
+console.log('DSChat:', typeof DSChat);
+
+// Test 2: Check config
+console.log('Config:', DSChat.config);
+
+// Test 3: Check state
+console.log('State:', DSChat.state);
+
+// Test 4: Check localStorage
+console.log('LocalStorage keys:', Object.keys(localStorage));
+console.log('Lead ID from storage:', localStorage.getItem('ds_chat_lead_id'));
+
+// Test 5: Manual AJAX test
+fetch(dsChatData.ajaxUrl, {
+  method: 'POST',
+  headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+  body: 'action=ds_chat_message_frontend&nonce=' + dsChatData.nonce + '&message=سلام&lead_id=1'
+})
+.then(r => r.json())
+.then(d => console.log('Response:', d));
+        </div>
+
+        <div class="success">
+            ✅ با اجرای این کد‌ها می‌توانید مشکل را localize کنید.
+        </div>
+
+    </div>
+</body>
+</html>

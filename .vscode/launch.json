@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "pwa-msedge",
+            "request": "launch",
+            "name": "Launch Edge",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}",
+            "userDataDir": false // این خط باعث می‌شود از پروفایل پیش‌فرض سیستم استفاده شود
+        }
+    ]
+}

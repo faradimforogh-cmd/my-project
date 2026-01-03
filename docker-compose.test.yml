@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  wordpress:
+    image: wordpress:latest
+    container_name: ds-chat-wp-test
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress_test
+      WORDPRESS_DEBUG: 1
+    volumes:
+      - ./:/var/www/html/wp-content/plugins/deepseek-chat
+      - wordpress_data:/var/www/html
+    depends_on:
+      - db
+    networks:
+      - test-network
+
+  db:
+    image: mysql:5.7
+    container_name: ds-chat-mysql-test
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wordpress_test
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - test-network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: ds-chat-phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      - db
+    networks:
+      - test-network
+
+  test-runner:
+    image: php:8.1-cli
+    container_name: ds-chat-test-runner
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: bash -c "apt-get update && apt-get install -y git unzip && curl -sS https://getcomposer.org/installer | php && php composer.phar install && bash bin/install-wp-tests.sh wordpress_test wordpress wordpress db latest && vendor/bin/phpunit"
+    depends_on:
+      - db
+    networks:
+      - test-network
+    environment:
+      WP_TESTS_DIR: /tmp/wordpress-tests-lib
+      WP_CORE_DIR: /tmp/wordpress
+
+volumes:
+  wordpress_data:
+  db_data:
+
+networks:
+  test-network:
+    driver: bridge
+

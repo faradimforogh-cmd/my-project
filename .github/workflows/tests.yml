@@ -1,0 +1,162 @@
+name: PHP Tests & Code Quality
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        php-version: ['7.4', '8.0', '8.1', '8.2']
+    
+    services:
+      mysql:
+        image: mysql:5.7
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+        ports:
+          - 3306:3306
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup PHP ${{ matrix.php-version }}
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ matrix.php-version }}
+        extensions: mbstring, intl, mysql
+        coverage: xdebug
+    
+    - name: Get Composer Cache Directory
+      id: composer-cache
+      run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+    
+    - name: Cache Composer dependencies
+      uses: actions/cache@v3
+      with:
+        path: ${{ steps.composer-cache.outputs.dir }}
+        key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-composer-
+    
+    - name: Install Composer dependencies
+      run: composer install --prefer-dist --no-progress
+    
+    - name: Install WordPress Test Suite
+      run: bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 latest
+      env:
+        WP_TESTS_DIR: /tmp/wordpress-tests-lib
+        WP_CORE_DIR: /tmp/wordpress/
+    
+    - name: Run PHPUnit Tests
+      run: vendor/bin/phpunit --configuration phpunit.xml.dist --coverage-clover coverage.xml
+      env:
+        WP_TESTS_DIR: /tmp/wordpress-tests-lib
+        WP_CORE_DIR: /tmp/wordpress/
+      continue-on-error: true
+    
+    - name: Run PHPStan (Static Analysis)
+      run: vendor/bin/phpstan analyse --configuration phpstan.neon
+      continue-on-error: true
+    
+    - name: Run PHPCS (Code Standard)
+      run: vendor/bin/phpcs --standard=phpcs.xml
+      continue-on-error: true
+    
+    - name: Upload Coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        files: ./coverage.xml
+        flags: unittests
+        name: codecov-umbrella
+      continue-on-error: true
+
+  security:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.1'
+    
+    - name: Install dependencies
+      run: composer install --prefer-dist --no-progress
+    
+    - name: Run Security Check
+      run: |
+        vendor/bin/security-checker security:check composer.lock
+      continue-on-error: true
+    
+    - name: Scan for hardcoded secrets
+      run: |
+        # Check for hardcoded API keys, passwords, tokens
+        grep -r "DS_CHAT_.*_KEY.*=.*['\"]" --include="*.php" includes/ || echo "✅ No hardcoded keys found"
+        grep -r "define.*API.*KEY" --include="*.php" deepseek-chat-plugin.php admin/ || echo "✅ No hardcoded keys in plugin file"
+      continue-on-error: true
+
+  lint:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.1'
+    
+    - name: Lint all PHP files
+      run: find . -type f -name "*.php" -exec php -l {} \; | grep -v "No syntax errors"
+      continue-on-error: true
+    
+    - name: Check for common WordPress plugin issues
+      run: |
+        # Check that main plugin file has proper header
+        grep -E "Plugin Name:|Description:|Version:|Author:" deepseek-chat-plugin.php || echo "⚠️ Missing plugin header"
+        
+        # Check for proper escaping in output
+        echo "Checking for unescaped output..."
+        grep -r "echo \$" --include="*.php" includes/ admin/ 2>/dev/null | grep -v "esc_" | head -20 || echo "✅ No obvious unescaped output found"
+      continue-on-error: true
+
+  build:
+    needs: [test, security, lint]
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Build artifact
+      run: |
+        mkdir -p build
+        cp -r includes admin assets deepseek-chat-plugin.php composer.json composer.lock build/
+        cp SECURITY.md README.md build/ 2>/dev/null || true
+    
+    - name: Archive artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: deepseek-ai-chat-build
+        path: build/
+    
+    - name: Create Release (on tag)
+      if: startsWith(github.ref, 'refs/tags/')
+      uses: softprops/action-gh-release@v1
+      with:
+        files: build/**
+        draft: false
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

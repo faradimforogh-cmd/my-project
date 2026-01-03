@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<ruleset name="DeepSeek Chat">
+    <description>Coding standards for DeepSeek Chat Plugin</description>
+
+    <!-- What to scan -->
+    <file>includes</file>
+    <file>deepseek-chat-plugin.php</file>
+
+    <!-- Exclude patterns -->
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+    <exclude-pattern>*/assets/*</exclude-pattern>
+
+    <!-- Show progress -->
+    <arg value="ps"/>
+    
+    <!-- Show sniff codes -->
+    <arg name="colors"/>
+    <arg value="s"/>
+
+    <!-- Use WordPress Coding Standards -->
+    <rule ref="WordPress">
+        <!-- Allow short array syntax -->
+        <exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
+        <exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+        
+        <!-- Allow multiple statements on same line for simple getters -->
+        <exclude name="Squiz.ControlStructures.ControlSignature.SpaceAfterCloseBrace"/>
+        
+        <!-- Allow file comments to be flexible -->
+        <exclude name="Squiz.Commenting.FileComment"/>
+        
+        <!-- Don't require function comments for every function -->
+        <exclude name="Squiz.Commenting.FunctionComment.Missing"/>
+        
+        <!-- Allow TODO comments -->
+        <exclude name="Generic.Commenting.Todo.TaskFound"/>
+        
+        <!-- Allow longer lines for readability -->
+        <exclude name="Generic.Files.LineLength"/>
+    </rule>
+
+    <!-- WordPress-Extra rules -->
+    <rule ref="WordPress-Extra">
+        <!-- Allow short ternary -->
+        <exclude name="WordPress.PHP.DisallowShortTernary"/>
+    </rule>
+
+    <!-- WordPress-Docs rules -->
+    <rule ref="WordPress-Docs">
+        <!-- Exclude missing @since tags -->
+        <exclude name="WordPress.Commenting.FileComment.MissingPackageTag"/>
+    </rule>
+
+    <!-- Check PHP version compatibility -->
+    <config name="testVersion" value="7.4-"/>
+    <rule ref="PHPCompatibility"/>
+
+    <!-- Text Domain -->
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="ds-chat"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Prefix for hooks and functions -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="ds"/>
+                <element value="DS"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Security rules -->
+    <rule ref="WordPress.Security"/>
+    
+    <!-- Database rules -->
+    <rule ref="WordPress.DB"/>
+    
+    <!-- Nonce verification -->
+    <rule ref="WordPress.Security.NonceVerification"/>
+    
+    <!-- Escape output -->
+    <rule ref="WordPress.Security.EscapeOutput"/>
+    
+    <!-- Validate sanitize input -->
+    <rule ref="WordPress.Security.ValidatedSanitizedInput"/>
+</ruleset>
+

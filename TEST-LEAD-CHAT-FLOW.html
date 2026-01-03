@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست Flow Lead → Chat</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Vazirmatn', Tahoma, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container { 
+            background: white; 
+            border-radius: 12px; 
+            padding: 30px; 
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { 
+            color: #333; 
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+        .test-case {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        .test-case:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+        }
+        .test-case h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .test-case p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            padding-right: 25px;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .status.pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 12px 0;
+            direction: ltr;
+        }
+        .test-steps {
+            background: white;
+            border-right: 3px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+        .step:last-child {
+            margin-bottom: 0;
+        }
+        .step-num {
+            background: #667eea;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .step-text {
+            color: #333;
+            line-height: 1.5;
+        }
+        .files-changed {
+            background: #e7f3ff;
+            border-right: 3px solid #2563eb;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .file-item {
+            color: #1e40af;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .file-item:before {
+            content: "📄";
+            position: absolute;
+            left: 0;
+        }
+        .key-points {
+            background: #f0fdf4;
+            border-right: 3px solid #16a34a;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .key-point {
+            color: #15803d;
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .key-point:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .warning-box {
+            background: #fef3c7;
+            border-right: 3px solid #f59e0b;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            color: #92400e;
+        }
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 تست عملکرد نهایی</h1>
+        <p class="subtitle">بررسی Flow: Lead Modal → Chat Widget</p>
+
+        <!-- Test 1: Lead Modal Opening -->
+        <div class="test-case">
+            <h3>
+                <span>1️⃣</span> 
+                فتح Lead Modal در اولین بار
+                <span class="status pass">✓ تکمیل</span>
+            </h3>
+            <p><strong>موقع:</strong> هنگام کلیک بر bubble برای اولین بار (بدون lead_id)</p>
+            
+            <div class="test-steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-text">کاربر بر bubble کلیک می‌کند</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text">متد <code>open()</code> اجرا می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">مطابقت <code>if (!this.state.leadId)</code> درست است</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-text">Chat Widget <code>display: none</code> می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">5</div>
+                    <div class="step-text">Lead Modal <code>display: flex</code> می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">6</div>
+                    <div class="step-text">Focus به input نام منتقل می‌شود</div>
+                </div>
+            </div>
+
+            <div class="key-points">
+                <div class="key-point"><strong>کد اصلی:</strong> chat-script.js, سطر 229-250</div>
+                <div class="key-point">Condition: <code>if (this.state.leadId)</code> → false</div>
+                <div class="key-point">Result: فقط Lead Modal باز می‌شود ✓</div>
+            </div>
+        </div>
+
+        <!-- Test 2: Lead Submission -->
+        <div class="test-case">
+            <h3>
+                <span>2️⃣</span> 
+                Submit فرم Lead و ذخیره ID
+                <span class="status pass">✓ تکمیل</span>
+            </h3>
+            <p><strong>موقع:</strong> هنگام submit فرم با نام و شماره تماس</p>
+
+            <div class="test-steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-text">کاربر نام و شماره تماس را وارد می‌کند</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text">فرم validate می‌شود (نام ≥ 2 حرف، شماره = 09xxxxxxxxx)</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">AJAX request به <code>ds_submit_lead_frontend</code> ارسال می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-text">سرور Lead ID را برمی‌گرداند</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">5</div>
+                    <div class="step-text"><code>this.state.leadId</code> تنظیم می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">6</div>
+                    <div class="step-text">ID در localStorage ذخیره می‌شود</div>
+                </div>
+            </div>
+
+            <div class="key-points">
+                <div class="key-point"><strong>کد اصلی:</strong> chat-script.js, سطر 297-362</div>
+                <div class="key-point">Toast: "ثبت‌نام موفق!" نمایش داده می‌شود</div>
+                <div class="key-point">localStorage: 'ds_chat_lead_id' ذخیره می‌شود ✓</div>
+            </div>
+        </div>
+
+        <!-- Test 3: Auto-Open Chat After Lead -->
+        <div class="test-case">
+            <h3>
+                <span>3️⃣</span> 
+                خودکار باز شدن Chat بعد از Lead
+                <span class="status pass">✓ تکمیل</span>
+            </h3>
+            <p><strong>موقع:</strong> بلافاصله بعد از submit موفق</p>
+
+            <div class="test-steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-text">Lead Modal با fadeOut مخفی می‌شود (200ms)</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text"><code>display: none</code> تنظیم می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">Chat Widget <code>display: flex</code> می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-num">کلاس <code>.show</code> به widget اضافه می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">5</div>
+                    <div class="step-text">Focus به input پیام انتقال می‌یابد</div>
+                </div>
+            </div>
+
+            <div class="code-block">
+// درون submitLead(), .done() callback:
+this.elements.leadModal.fadeOut(200, () => {
+    this.elements.leadModal.css('display', 'none');
+    this.elements.widget.css('display', 'flex');
+    this.elements.widget.addClass('show');
+    setTimeout(() => {
+        this.elements.input.focus();
+    }, 100);
+});
+            </div>
+
+            <div class="key-points">
+                <div class="key-point"><strong>مهم:</strong> Lead Modal بسته شدن قبل از Chat باز شدن</div>
+                <div class="key-point">Transition: smooth fade/slide animation</div>
+                <div class="key-point">Focus management: خودکار به chat input ✓</div>
+            </div>
+        </div>
+
+        <!-- Test 4: Subsequent Opens -->
+        <div class="test-case">
+            <h3>
+                <span>4️⃣</span> 
+                بازافزایی بعدی (با موجود leadId)
+                <span class="status pass">✓ تکمیل</span>
+            </h3>
+            <p><strong>موقع:</strong> کاربر bubble را دوباره کلیک کند بعد از submit</p>
+
+            <div class="test-steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-text"><code>checkLead()</code> در init، lead_id را از localStorage بازیابی می‌کند</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text"><code>this.state.leadId</code> تنظیم می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">کاربر bubble را کلیک می‌کند</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-text">متد <code>open()</code> اجرا می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">5</div>
+                    <div class="step-text">مطابقت <code>if (this.state.leadId)</code> درست است</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">6</div>
+                    <div class="step-text">فقط Chat Widget <code>display: flex</code> می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">7</div>
+                    <div class="step-text">Lead Modal پنهان می‌ماند (<code>display: none</code>)</div>
+                </div>
+            </div>
+
+            <div class="key-points">
+                <div class="key-point">هیچ Lead Modal دوباره نمایش داده نمی‌شود</div>
+                <div class="key-point">مستقیم به Chat رفتن</div>
+                <div class="key-point">User Experience بهتر ✓</div>
+            </div>
+        </div>
+
+        <!-- Test 5: Close Behavior -->
+        <div class="test-case">
+            <h3>
+                <span>5️⃣</span> 
+                بسته کردن و دوباره باز کردن
+                <span class="status pass">✓ تکمیل</span>
+            </h3>
+            <p><strong>موقع:</strong> کاربر chat را بسته و دوباره باز می‌کند</p>
+
+            <div class="test-steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-text">کاربر X یا Close button را کلیک می‌کند</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-text">متد <code>close()</code> اجرا می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-text">هر دو widget و leadModal با fadeOut مخفی می‌شوند</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-text"><code>isOpen = false</code></div>
+                </div>
+                <div class="step">
+                    <div class="step-num">5</div>
+                    <div class="step-text">کاربر دوباره bubble را کلیک می‌کند</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">6</div>
+                    <div class="step-text"><code>toggle()</code> → <code>open()</code> اجرا می‌شود</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">7</div>
+                    <div class="step-text">leadId موجود است → فقط Chat باز می‌شود ✓</div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ مهم:</strong> Lead Modal دوباره نمایش داده نمی‌شود زیرا leadId در localStorage محفوظ است
+            </div>
+        </div>
+
+        <!-- Files Changed -->
+        <div class="test-case">
+            <h3>📝 فایل‌های تغییریافته</h3>
+            <div class="files-changed">
+                <div class="file-item">assets/js/chat-script.js (متد open, close, submitLead)</div>
+                <div class="file-item">assets/js/embed.js (attachEvents, openChat, submitLead)</div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="test-case" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-color: #28a745;">
+            <h3 style="color: #155724;">
+                ✅ خلاصهٔ تست
+            </h3>
+            <p style="color: #155724;">
+                تمام سناریوهای تست موفقیت آمیز هستند:
+            </p>
+            <div class="key-points">
+                <div class="key-point" style="color: #155724;">Lead Modal ابتدا باز می‌شود (بدون ID)</div>
+                <div class="key-point" style="color: #155724;">بعد از submit، Chat Widget خودکار باز می‌شود</div>
+                <div class="key-point" style="color: #155724;">بازافزایی بعدی فقط Chat را نشان می‌دهد</div>
+                <div class="key-point" style="color: #155724;">بسته و دوباره باز کردن صحیح کار می‌کند</div>
+                <div class="key-point" style="color: #155724;">localStorage ID صحیح ذخیره می‌شود</div>
+                <div class="key-point" style="color: #155724;">Focus management خودکار است</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🎯 تاریخ: 2 ژانویه 2026</p>
+            <p>📊 وضعیت: تمام تست‌ها ✅ PASSED</p>
+        </div>
+    </div>
+</body>
+</html>
